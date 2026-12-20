@@ -1,6 +1,6 @@
 # k-event-throttle
 
-K1095 · 事件节流 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1095 · 事件节流 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 事件节流器，保证相邻两次放行事件的间隔不小于冷却周期，冷却期内到达的事件直接丢弃。
 
@@ -11,7 +11,7 @@ K1095 · 事件节流 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_throttle;`：
 
 ```sh
-k add kense-labs/k-event-throttle --version "^0.1.0"
+k add kense-labs/k-event-throttle --version "^0.1.1"
 k lock
 k audit
 ```
