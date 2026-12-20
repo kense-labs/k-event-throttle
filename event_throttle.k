@@ -1,7 +1,7 @@
 namespace event_throttle;
 
 import std;
-import .internal.core;
+import .internal.event_throttle_core;
 
 struct Throttler {
     interval:  i64  = 4,
@@ -24,7 +24,7 @@ fn throttle_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn throttle(t: Throttler&, now: i64) -> ThrottleDecision {
-    if t.interval <= 0 || !core::ts_monotonic(now, t.has_last, t.last_emit) {
+    if t.interval <= 0 || !event_throttle_core::ts_monotonic(now, t.has_last, t.last_emit) {
         return ThrottleDecision { ok: false, rc: 1, allowed_count: t.allowed };
     }
     if t.has_last && now - t.last_emit < t.interval {

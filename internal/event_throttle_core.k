@@ -1,4 +1,4 @@
-namespace core;
+namespace event_throttle_core;
 
 import std;
 
