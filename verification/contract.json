@@ -1,0 +1,8 @@
+{
+  "scope": "事件节流器，保证相邻两次放行事件的间隔不小于冷却周期，冷却期内到达的事件直接丢弃。",
+  "domain": "冷却周期 4、上次放行时刻与当前到达时刻共 36 组节流放行判断。",
+  "mutant": [
+    "    if t.has_last && now - t.last_emit < t.interval {",
+    "    if t.has_last && now - t.last_emit <= t.interval {"
+  ]
+}
