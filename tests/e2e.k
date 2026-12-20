@@ -10,5 +10,7 @@ fn main() {
 
     let ok2 = event_throttle::throttle(t, 14);
     assert(ok2.ok && ok2.allowed_count == 2);
+    let e1 = event_throttle::throttle(t, 10);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
