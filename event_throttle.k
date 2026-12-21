@@ -17,13 +17,13 @@ struct ThrottleDecision {
     allowed_count: i64  = 0,
 }
 
-fn throttle_diagnostic(rc: i64) -> const u8[:] {
+inline fn throttle_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid throttle interval or regressed timestamp"; }
     return "event throttled within cooldown interval";
 }
 
-fn throttle(t: Throttler&, now: i64) -> ThrottleDecision {
+inline fn throttle(t: Throttler&, now: i64) -> ThrottleDecision {
     if t.interval <= 0 || !event_throttle_core::ts_monotonic(now, t.has_last, t.last_emit) {
         return ThrottleDecision { ok: false, rc: 1, allowed_count: t.allowed };
     }
